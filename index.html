@@ -45,6 +45,15 @@ h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-s
 .count{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
 .site{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .15s,transform .15s}
+.site-wrap{display:flex;flex-direction:column;min-width:0}
+.site-wrap .site{flex:1}
+.has-repo{background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,transform .15s}
+.has-repo .site{border:0;border-radius:15px 15px 0 0;background:transparent}
+.has-repo:hover,.has-repo:focus-within{border-color:var(--accent)}
+.has-repo .site:hover,.has-repo .site:focus-visible{transform:none}
+.repo-link{display:flex;justify-content:space-between;align-items:center;margin:0 18px;padding:11px 0 13px;border-top:1px solid var(--line);color:var(--accent);font-size:.85rem;font-weight:600;text-decoration:none}
+.repo-link:hover{text-decoration:underline}
+.repo-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .site:hover,.site:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
 .site:focus-visible,.chip:focus-visible,.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .logo{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.3rem;background:hsl(var(--h) 80% 90%);color:hsl(var(--h) 60% 32%)}
@@ -94,13 +103,22 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
    name: nome do site | url: link | desc: pra que serve | cat: categoria | tags: palavras extras pra busca */
 const SITES = [
   { name:"Fichas de Personagem", url:"https://erivan-mateus.github.io/fichas/", desc:"Cria fichas de personagens para obras e livros.", cat:"Criação", tags:["personagem","livros","obras","ficha"] },
-  { name:"Gestão de Ouro e Lojas", url:"https://erivan-mateus.github.io/teste-ficahs/", desc:"Jogo de gestão de ouro e de lojas.", cat:"Jogos", tags:["game","gestão","ouro","loja"] },
+  { name:"Rei do Ouro", url:"https://erivan-mateus.github.io/teste-ficahs/", desc:"Jogo de gestão de ouro e de lojas.", cat:"Jogos", tags:["game","gestão","ouro","loja","Gestão de Ouro e Lojas"] },
   { name:"Fichas de RPG", url:"https://erivan-mateus.github.io/DeD/", desc:"Cria fichas para diversos sistemas de RPG.", cat:"RPG", tags:["D&D","DeD","ficha","personagem","rpg"] },
   { name:"GrowthQuest", url:"https://erivan-mateus.github.io/growthquest-app/", desc:"Crescimento pessoal, acompanhamento de avanços e anotações de estudo.", cat:"Produtividade", tags:["estudo","anotações","evolução","metas"] },
   { name:"Worldbuild", url:"https://erivan-mateus.github.io/worldbuild/", desc:"Anotações para construção de mundos (worldbuilding).", cat:"Criação", tags:["mundo","lore","anotações","worldbuilding"] },
   { name:"Gota Certa", url:"https://erivan-mateus.github.io/GOTA-CERTA/", desc:"Conta a quantidade de água que você bebeu.", cat:"Saúde", tags:["água","hidratação","contador"] },
-  { name:"Tierlists", url:"https://erivan-mateus.github.io/Tierlists/", desc:"Cria tierlists com tópicos, como roteiro, escrita e gráficos.", cat:"Criação", tags:["ranking","tier list","roteiro","escrita","gráficos"] }
+  { name:"Tierlists", url:"https://erivan-mateus.github.io/Tierlists/", desc:"Cria tierlists com tópicos, como roteiro, escrita e gráficos.", cat:"Criação", tags:["ranking","tier list","roteiro","escrita","gráficos"] },
+  { name:"Automóveis JoeStar", url:"https://erivan-mateus.github.io/AutoM-veis-JoeStar---Seu-pr-ximo-carro-Stand-Here/", desc:"Site de automóveis JoeStar — seu próximo carro.", cat:"Comércio", tags:["carros","automóveis","JoeStar","Stand Here","veículos"] },
+  { name:"Gestão Escolar", url:"https://gestao-escolar-wpwk.onrender.com/", repo:"https://github.com/Erivan-Mateus/Gencia-Projetos", desc:"Plataforma escolar para organizar e acessar materiais de estudo por matéria.", cat:"Educação", tags:["escola","materiais","matérias","estudo","Render","Gencia Projetos","GitHub"] },
+  { name:"Hubbase", url:"https://erivan-mateus.github.io/hubbase/", desc:"Acesso ao projeto Hubbase.", cat:"Produtividade", tags:["hub","base","projetos"] },
+  { name:"Biblioteca dos Novos Golaiafis", url:"https://erivan-mateus.github.io/Biblioteca-dos-novos-golaiafis-para-coisas-inimaginaveis/", desc:"Biblioteca dos Novos Golaiafis para Coisas Inimagináveis.", cat:"RPG", tags:["biblioteca","golaiafis","compêndios","RPG","livros"] },
+  { name:"Forja de Encontros — D&D", url:"https://erivan-mateus.github.io/Forja-de-Encontros---D-D-/", desc:"Ferramenta para preparar encontros e combates de Dungeons & Dragons.", cat:"RPG", tags:["D&D","combate","encontros","monstros","mestre","bestiário"] },
+  { name:"Origem das Lendas", url:"https://erivan-mateus.github.io/Origem-das-Lendas/", desc:"Acesso ao projeto Origem das Lendas.", cat:"Criação", tags:["origem","lendas","fantasia"] },
+  { name:"Flicky Finance", url:"https://erivan-mateus.github.io/Flicky-Teste/", desc:"Projeto de educação financeira e gestão de finanças com gamificação.", cat:"Educação", tags:["flicky","finance","finanças","dinheiro","gamificação","teste"] },
+  { name:"Puzles", url:"https://erivan-mateus.github.io/Puzles/", desc:"Enigmas interativos para sessões de RPG, com área de respostas do mestre.", cat:"RPG", tags:["puzzle","puzzles","puzles","enigma","porta mágica subnautica","mestre","D&D"] }
 ];
+/* repo: link opcional para o repositório */
 /* ================================================ */
 
 const $ = id => document.getElementById(id);
@@ -133,9 +151,10 @@ function render(){
   const term = norm($("q").value.trim());
   const found = SITES.filter(s =>
     (cat === "Todos" || s.cat === cat) &&
-    (!term || norm([s.name,s.desc,s.cat,s.url,...(s.tags||[])].join(" ")).includes(term))
+    (!term || norm([s.name,s.desc,s.cat,s.url,s.repo || "",...(s.tags||[])].join(" ")).includes(term))
   );
   $("list").innerHTML = found.map(s => `
+    <div class="site-wrap${s.repo ? " has-repo" : ""}">
     <a class="site" href="${esc(s.url)}" target="_blank" rel="noopener">
       <div class="logo" style="--h:${hue(s.name)}">${esc(s.name[0])}</div>
       <div class="info">
@@ -144,7 +163,9 @@ function render(){
         <span class="url">${esc(host(s.url))}</span>
         <div class="tags"><span class="tag">${esc(s.cat)}</span>${(s.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       </div>
-    </a>`).join("");
+    </a>
+    ${s.repo ? `<a class="repo-link" href="${esc(s.repo)}" target="_blank" rel="noopener" aria-label="Abrir repositório de ${esc(s.name)} no GitHub">Ver repositório no GitHub <span aria-hidden="true">↗</span></a>` : ""}
+    </div>`).join("");
   $("count").textContent = found.length + (found.length === 1 ? " site" : " sites");
   $("empty").style.display = found.length ? "none" : "block";
   $("count").style.display = found.length ? "block" : "none";
